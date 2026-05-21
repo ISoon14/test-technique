@@ -59,7 +59,11 @@ class UserActivateCommand extends Command
         {
             $output->writeln('<comment>Utilisateur déjà activé</comment>');
 
-            $this->registrationMailer->sendRegistrationEmail($user);
+            if ($user->getPasswordCreated() == null)
+            {
+                $this->registrationMailer->sendRegistrationEmail($user);
+                $output->writeln('<info>Email de validation renvoyé</info>');
+            }
 
             return Command::SUCCESS;
         }
