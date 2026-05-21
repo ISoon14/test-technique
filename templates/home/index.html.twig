@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello !{% endblock %}
+
+{% block body %}
+<div class="max-w-4xl mx-auto mt-4">
+    <h1 class="font-bold text-3xl">Hello {{ user.firstName }} {{user.lastName}}! ✅</h1>
+    <br />
+    <a href="{{ path('app_logout') }}" class="underline text-blue-500">Déconnexion</a>
+    <br /> <br />
+    Règle n°1 : Ne jamais parler du Fight Club.<br>
+</div>
+{% endblock %}
